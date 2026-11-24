@@ -1133,3 +1133,183 @@ main {
     margin-block: 52px 38px;
   }
 }
+
+/* Phone layout: full-width text, tidy navigation, tap-friendly links. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (max-width: 640px) {
+  /* The scene buttons overlapped text and reserved a wide gutter on phones. */
+  .neural-controls {
+    display: none !important;
+  }
+  .page-width,
+  .neural-page .page-width {
+    width: calc(100% - 40px);
+  }
+  .site-header {
+    gap: 2px;
+    padding-block: 16px 4px;
+    font-size: 14px;
+  }
+  .site-name {
+    font-size: 15px;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+  .cv-menu-links {
+    right: -8px;
+  }
+  .intro {
+    padding-block: 20px 30px;
+  }
+  .intro-statement {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .disciplines {
+    display: flex;
+    font-size: 13px;
+  }
+  .disciplines li:not(:last-child)::after {
+    content: "·";
+    padding-inline: 6px;
+  }
+  .intro-links {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .intro-links .link-divider {
+    display: none;
+  }
+  .intro-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid #ffffff2e;
+    border-radius: 999px;
+    background: #ffffff0a;
+  }
+  .intro-links a:hover {
+    text-decoration: none;
+    border-color: var(--link);
+  }
+  .page-intro {
+    padding-block: 22px 24px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .page-intro h1 {
+    margin-bottom: 8px;
+  }
+  .site-quote-top {
+    margin-block: 20px 40px;
+  }
+  .site-quote-bottom {
+    margin-block: 44px 32px;
+  }
+  .site-quote p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .site-footer {
+    padding-block: 8px 24px;
+  }
+  .site-footer a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .profile-photo {
+    width: 84px;
+    height: 84px;
+  }
+  .intro-heading {
+    gap: 12px;
+  }
+  /* Smaller, left-aligned thumbnails so text starts sooner when scrolling. */
+  .work-entry {
+    gap: 12px;
+    padding-block: 20px;
+  }
+  .work-list {
+    margin-top: 8px;
+  }
+  .project-image,
+  .project-image-pair {
+    width: 120px;
+    height: 120px;
+  }
+  .project-content > p:not(.work-meta),
+  .project-findings {
+    font-size: 15.5px;
+  }
+  .work-entry + .work-entry {
+    border-top: 1px solid #ffffff1a;
+  }
+}
+
+/* Research tracks (AI page and homepage summary). */
+.status-current {
+  display: inline-block;
+  margin-inline: 2px 4px;
+  padding: 0 7px;
+  border: 1px solid #e0877b;
+  border-radius: 3px;
+  color: #f4a99f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.research-tracks strong,
+.track-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.track + .track {
+  margin-top: 30px;
+}
+.track h3 {
+  margin-bottom: 4px;
+}
+.track-meta {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.track > p:not(.track-meta) + p {
+  margin-top: 14px;
+}
+.track h3 + p:not(.track-meta) {
+  margin-top: 10px;
+}
+.track-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.track-list li + li {
+  margin-top: 12px;
+}
+.track-more {
+  margin-top: 16px;
+  font-size: 14px;
+}
+@media print {
+  .status-current {
+    border-color: #999;
+    color: #000;
+  }
+}

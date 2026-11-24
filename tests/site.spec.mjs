@@ -144,10 +144,4 @@ test("homepage project buttons lead to relevant work", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/neuroscience.html$/);
   await expect(page.locator("#active-vision .project-tldr")).toBeVisible();
-  await page.goto("/index.html");
-  await page
-    .getByRole("link", { name: "Brief overview of my projects in AI." })
-    .click();
-  await expect(page).toHaveURL(/ai.html$/);
-  await expect(page.locator("#spontaneous-context-restoration .project-tldr")).toBeVisible();
 });

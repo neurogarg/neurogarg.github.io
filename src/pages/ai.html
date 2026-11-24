@@ -2,7 +2,153 @@
   <h1>AI Projects</h1>
 </header>
 
-<section class="section" aria-label="AI projects">
+<section class="section research-tracks" id="research-tracks" aria-labelledby="tracks-title">
+  <h2 id="tracks-title">Research tracks</h2>
+
+  <div class="track">
+    <h3>
+      1. How language models process information and make decisions
+      (Cognitive science/Interpretability) and how language models behave,
+      interact and how different characters influence misalignment and
+      cognitive behaviour (Psychology)
+    </h3>
+
+    <p>
+      <strong>Evidence aggregation.</strong>
+      <span class="status-current">Current</span>
+      I am interested in how sycophancy and persuasion are really problems of
+      evidence aggregation and belief updating, how beliefs, intentions,
+      commitments and values influence this, and how to distinguish model
+      intention from model confusion (e.g. sandbagging vs an honest mistake).
+      In
+      <a href="https://www.lesswrong.com/posts/ZWNruQZnrH4Yeusj5/spontaneous-verbal-evidence-synthesis-in-llms">Spontaneous verbal evidence synthesis in LLMs</a>,
+      I characterized evidence aggregation in five LLMs using statements that
+      pair an adjective with a certainty marker (e.g. “definitely great”,
+      “likely terrible”). I also think for recursive self-improvement and
+      automated alignment, understanding how models weigh evidence is
+      essential.
+    </p>
+
+    <p>
+      <strong>Internal context restoration.</strong>
+      Language models sometimes produce correct outputs even when their inputs
+      are corrupted (by typos, insertion of distractor statements, by deletion
+      or replacement, etc.). Where in the model does this repair happen, and
+      can we tell that it will fail before the model answers? In
+      <a href="https://arxiv.org/abs/2609.35475">Spontaneous Context Restoration</a>,
+      I studied the internal processes accompanying this in attention-only
+      transformers and five pretrained LLMs (1B–32B parameters). This is a
+      test of how robust models are when their context is unreliable.
+    </p>
+
+    <p>
+      <strong>Cognitive effort.</strong>
+      How does post-training change how easily a model can be steered? And is
+      what seems easy to humans also easy for language models? To investigate
+      this, I treated the residual stream as the state of a time-varying
+      linear system and built controllability Gramians to measure geometric
+      difficulty and efficiency across post-training stages (Baseline → SFT →
+      DPO → Instruct)
+      (<a href="https://openreview.net/pdf?id=cbrdNqtd9y">NeurIPS CogInterp Workshop, 2025</a>).
+      The metrics give a geometric measure of how post-training, the stage
+      where alignment is trained in, reshapes a model’s internal dynamics.
+    </p>
+
+    <p>
+      <strong>Metaphors across vision and language.</strong>
+      I built <a href="https://openreview.net/pdf?id=9UsKZKMhT">MetaLex</a>, a
+      controlled benchmark of literal-to-figurative grounding with matched
+      visual and textual descriptions of the same scenes, and tested 14 VLMs.
+      I wanted to know whether models understand the same metaphor equally
+      well through text and through images, and how to separate what a model
+      can see from the information it is given. Knowing a metaphor does not
+      necessarily mean recognizing it equally well in every form.
+    </p>
+  </div>
+
+  <div class="track">
+    <h3>2. Oversight: monitoring and monitor evasion</h3>
+
+    <p>
+      <strong>Monitor evasion.</strong>
+      <span class="status-current">Current</span>
+      When does training against a monitor teach a model to hide its
+      misbehavior (obfuscation) instead of stopping it? Does RL teach models
+      to evade the monitor, or does it exploit blind spots that already
+      existed? In
+      <a href="https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors-miss">Monitor evasion depends on what RL finds and what monitors miss</a>,
+      I investigated this using small transformers and Qwen3-1.7B in
+      controlled reward-hacking tasks, with activation probes as white-box
+      monitors. Training against monitors can reinforce deceptive behaviors
+      they fail to detect, making aggregate monitor accuracy an unreliable
+      measure of safety.
+    </p>
+
+    <p>
+      <strong>Pitfalls of linear probes.</strong>
+      A probe score has no fixed meaning. An R² of 0.6 may only reflect what
+      the input already gives away. So how much of a probe score shows that a
+      model computes something beyond its inputs? In
+      <a href="https://arxiv.org/abs/2610.08544">How High Is 0.6?</a>, I read
+      each probe score against a floor (what a declared set of simple inputs
+      already predicts) and a ceiling (what the full input can predict), and
+      applied this to a controlled transformer task, scGPT, and four
+      influential LLM probing studies (geography, Othello board state, truth,
+      user demographics). I also think this matters because probe results are
+      increasingly used as evidence about what models know, for example in
+      truthfulness and deception probes.
+    </p>
+
+    <p>
+      <strong>CoT controllability and monitorability.</strong>
+      I am interested in whether a reasoning model told to avoid a word in its
+      chain of thought can also hide the underlying concept. If it can, that’s
+      bad for monitorability. To test this, I ran two reasoning models on
+      questions from the CoT-Control suite and tracked each sentence’s
+      semantic distance to the forbidden concept
+      (<a href="https://www.lesswrong.com/posts/CWecvQoLDGWt6d35v/cot-control-the-word-disappears-but-the-thought-does-not">LessWrong</a>,
+      pilot experiments of ongoing work). Traces that look clean to a keyword
+      filter are not clean semantically, so semantic monitors are needed.
+    </p>
+
+    <p>
+      <strong>Triage from model internals.</strong>
+      The work on
+      <a href="https://arxiv.org/abs/2609.35475">Spontaneous Context Restoration</a>
+      also has an oversight side. I asked whether a model’s failure on a
+      corrupted input can be read from the hidden state at the final prompt
+      position, before the model generates anything. Internal states flag
+      likely failures before the model produces an answer, which is a
+      candidate signal for runtime monitoring.
+    </p>
+  </div>
+
+  <div class="track">
+    <h3>Intersection of both</h3>
+
+    <p>
+      <strong>Character and judgment.</strong>
+      <span class="status-current">Current</span>
+      Scalable oversight relies on language models judging the outputs of
+      other language models, sometimes ones more capable than the judge
+      itself. But does an LLM judge’s own character affect its judgments? And
+      do judges show self-preference, rating outputs from their own model
+      family or character more favorably? In
+      <a href="https://www.lesswrong.com/posts/cPrpxDN7sLJD4LmnB/does-a-model-s-character-affect-how-it-judges-other-models">Does a model’s character affect how it judges other models?</a>,
+      I investigated whether models given different characters through persona
+      fine-tuning (optimistic, pessimistic, cautious, conformist, etc.)
+      evaluate the same outputs differently, across four models from two
+      families, varying both model size and character. If judges with
+      different trained characters systematically disagree on identical
+      outputs, then an evaluation score is not independent of the judge. And
+      if judges favor their own family, using multiple judges from the same
+      family might not provide as much independence as expected.
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
   <div class="work-list">
 
 
@@ -189,6 +335,23 @@ suggesting that AI difficulty may differ from human intuition.
 <section class="section" aria-labelledby="technical-writing-title">
   <h2 id="technical-writing-title">Blog posts on LessWrong</h2>
   <div class="work-list">
+<article class="work-entry paper text-only" id="character-and-judgment">
+  <div class="project-content">
+    <div class="entry-heading">
+      <h3><a href="https://www.lesswrong.com/posts/cPrpxDN7sLJD4LmnB/does-a-model-s-character-affect-how-it-judges-other-models">Does a model’s character affect how it judges other models?</a></h3>
+      <span class="entry-date">{{yearFromBib:garg2026character}}</span>
+    </div>
+    <p class="work-meta">LessWrong post</p>
+    <ul class="project-findings">
+      <li>Fine-tuned Qwen3 and Llama models (1.7B–8B) with five characters (neutral, cautious, optimistic, conformist, pessimistic) and had them judge the same 360 stories.</li>
+      <li>The judge’s character shifted its scores on identical stories: optimistic judges rated them about 2.9 points higher than pessimistic judges on a 1–9 scale. The judge’s character explained about twice as much of the variance in scores as the author’s character.</li>
+      <li>Character changed the level of the scores, not the ranking. Judges still largely agreed on which stories were better.</li>
+      <li>Judges favoured stories from their own character or model family only slightly, and sharing a model family did not help a judge recognise the author’s character.</li>
+    </ul>
+    <details><summary>BibTeX for blog post</summary><pre><code>{{garg2026character}}</code></pre></details>
+  </div>
+</article>
+
 <article class="work-entry paper text-only" id="monitor-evasion">
   <div class="project-content">
     <div class="entry-heading">
