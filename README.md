@@ -60,12 +60,6 @@ npm.cmd test
 
 Checks cover HTML validity, local links, assets, topic filters, no-JavaScript content, keyboard access, mobile overflow, print, and automated accessibility. Browser tests use installed Microsoft Edge; change `channel` in `playwright.config.mjs` if needed.
 
-Run the following from the website folder:
-
-```powershell
-Set-Location -LiteralPath 'C:\Users\pranjal\Desktop\pranjal garg website'
-npm.cmd run check
-```
 
 The `check` command builds the website and validates it. For a build without validation, use `npm.cmd run build`. Publish the contents of `dist/`. It includes only the static website, both CV PDFs, images, fonts, and bibliography. Keep `.nojekyll` when using GitHub Pages. Do not publish the project directory, dependencies, or backups.
 
